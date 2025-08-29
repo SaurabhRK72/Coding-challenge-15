@@ -1,0 +1,27 @@
+def length_of_longest_substring(s):
+    char_index = {}
+    left = 0
+    max_length = 0
+
+    for right in range(len(s)):
+        if s[right] in char_index and char_index[s[right]] >= left:
+            left = char_index[s[right]] + 1
+        char_index[s[right]] = right
+        max_length = max(max_length, right - left + 1)
+
+    return max_length
+def main():
+    try:
+        s = input("Enter a string (1 to 100000 printable ASCII characters):\n").strip()
+        if not s or len(s) > 100000:
+            print("Invalid input. Please enter a non-empty string up to 100000 characters.")
+            return
+
+        result = length_of_longest_substring(s)
+        print(f"Length of longest substring without repeating characters: {result}")
+
+    except Exception as e:
+        print(f"Error: {e}")
+
+if __name__ == "__main__":
+    main()
